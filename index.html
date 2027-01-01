@@ -48,8 +48,8 @@ a{color:var(--jade)}
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .nav-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;white-space:nowrap}
 .nav-name small{display:block;font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.14em}
-.tabs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 16px;border-radius:999px;font-weight:500;transition:.18s}
+.tabs{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 11px;border-radius:999px;font-weight:500;font-size:14.5px;transition:.18s}
 .tab:hover{color:var(--ink);background:var(--surface2)}
 .tab[aria-selected="true"]{background:var(--jade);color:#fff;border-color:var(--jade)}
 @media (prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#0c1411}}
@@ -546,6 +546,83 @@ main,header{position:relative;z-index:1}
   .tpl-inline input{width:160px}
 }
 
+/* ===== 主线时间线 · 起承转合 ===== */
+.tl-outline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 6px}
+.tl-up{position:relative;background:linear-gradient(150deg,rgba(28,66,49,.95),rgba(11,28,21,.95));
+  border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.tl-up:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:19px;font-weight:900;z-index:2}
+.tl-up .stage{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.22em}
+.tl-up h3{font-family:"Noto Serif SC",serif;font-size:27px;margin:5px 0 6px;color:#f4ecd2}
+.tl-up p{margin:0;color:var(--muted);font-size:14px}
+.tl-outline-note{margin:14px 0 0;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  border-radius:var(--radius);padding:16px 20px;font-size:14.5px;color:#e9dfc2}
+.tl-outline-note b{color:var(--gold)}
+.tl-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0 4px}
+.tl-filter .flabel{color:var(--muted);font-size:13.5px;margin-right:2px}
+.tl-act{margin-top:30px}
+.tl-banner{position:relative;overflow:hidden;border:1px solid rgba(217,180,95,.45);border-radius:22px;
+  padding:26px 28px;box-shadow:var(--shadow);
+  background:radial-gradient(560px 220px at 92% 0,rgba(217,180,95,.20),transparent 65%),
+             linear-gradient(130deg,rgba(30,72,52,.96),rgba(10,28,21,.96))}
+.tl-banner .bg-glyph{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:150px;line-height:1;
+  color:rgba(217,180,95,.13);pointer-events:none}
+.tl-banner .act-kicker{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.26em;margin:0}
+.tl-banner h3{font-family:"Noto Serif SC",serif;font-size:clamp(26px,4vw,38px);margin:6px 0 4px;color:#f4ecd2}
+.tl-banner .range{color:var(--muted);font-size:14.5px;margin:0}
+.tl-banner .mission{margin:16px 0 0;font-size:15.5px;max-width:780px;position:relative}
+.tl-banner .mission b{color:var(--gold)}
+.tl-task{display:inline-block;background:var(--cinnabar);color:#fff;font-weight:700;font-size:14px;
+  padding:4px 16px;border-radius:999px;margin-left:12px;vertical-align:4px;letter-spacing:.14em;
+  box-shadow:0 0 18px rgba(224,104,79,.45)}
+.tl-river{position:relative;margin:22px 0 4px;padding-left:38px}
+.tl-river::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--jade),var(--gold));box-shadow:0 0 16px rgba(79,199,155,.5)}
+.tl-node{position:relative;margin-bottom:14px}
+.tl-node .tl-dot{position:absolute;left:-38px;top:18px;width:33px;height:33px;border-radius:50%;
+  background:#0a1a13;border:2.5px solid var(--jade);display:grid;place-items:center;z-index:1;
+  font-family:"Noto Serif SC",serif;font-size:12.5px;font-weight:900;color:var(--jade-deep)}
+.tl-node.turn .tl-dot{border-color:var(--cinnabar);color:#ffb4a2;box-shadow:0 0 18px rgba(224,104,79,.65)}
+.tl-node.open .tl-dot{border-color:var(--gold);color:#fff;box-shadow:0 0 20px rgba(217,180,95,.8)}
+.tl-card{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:17px 22px;color:var(--ink);box-shadow:var(--shadow);transition:.18s;backdrop-filter:blur(6px)}
+.tl-card:hover{border-color:var(--jade)}
+.tl-node.turn .tl-card{border-color:rgba(224,104,79,.55);
+  background:linear-gradient(120deg,rgba(52,40,34,.92),rgba(16,38,29,.94))}
+.tl-node.open .tl-card{border-color:var(--gold)}
+.tl-card h4{font-family:"Noto Serif SC",serif;font-size:20px;margin:0;color:#f4ecd2;
+  display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.tl-badge{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+  padding:2px 11px;border-radius:999px}
+.tl-badge.turn{color:#fff;background:var(--cinnabar)}
+.tl-badge.key{color:var(--gold);background:var(--gold-soft);border:1px solid rgba(217,180,95,.45)}
+.tl-card .tl-desc{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.tl-card .tl-more{color:var(--jade);font-size:13px;font-weight:700;margin-top:10px;display:inline-block}
+.tl-detail{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.tl-node.open .tl-detail{display:block}
+.tl-detail .tl-note{background:var(--surface2);border-radius:10px;padding:11px 14px;font-size:14px}
+.tl-detail .tl-note b{color:var(--cinnabar);font-size:12px;letter-spacing:.2em;display:block;margin-bottom:3px}
+.tl-node.turn .tl-detail .tl-note b{color:#ffb4a2}
+.tl-detail h5{margin:15px 0 8px;font-size:12.5px;letter-spacing:.22em;color:var(--gold)}
+.tl-close{margin:18px 0 0 38px;border:1px solid rgba(217,180,95,.4);border-radius:16px;padding:16px 20px;
+  background:linear-gradient(120deg,rgba(38,78,56,.85),rgba(14,34,25,.9));font-size:14.5px;color:#e9dfc2}
+.tl-close b{color:var(--gold);font-family:"Noto Serif SC",serif;letter-spacing:.1em}
+.tl-rules{margin-top:36px}
+@media(max-width:900px){.tl-outline{grid-template-columns:1fr 1fr}.tl-up:nth-child(2)::after{display:none}}
+@media(max-width:680px){
+  .tl-outline{grid-template-columns:1fr}
+  .tl-up::after{display:none}
+  .tl-banner{padding:22px 18px}
+  .tl-banner .bg-glyph{font-size:104px;right:-8px}
+  .tl-task{display:inline-block;margin:10px 0 0}
+  .tl-river{padding-left:34px}
+  .tl-node .tl-dot{left:-34px;width:30px;height:30px}
+  .tl-card{padding:15px 16px}
+  .tl-card h4{font-size:18px}
+  .tl-close{margin-left:0}
+}
+
 @media print{
   .nav,.toolbar{display:none}
   .view{display:block!important}
@@ -562,6 +639,7 @@ main,header{position:relative;z-index:1}
     <nav class="tabs" role="tablist" aria-label="板块切换">
       <button class="tab" role="tab" data-view="home" aria-selected="true">总览</button>
       <button class="tab" role="tab" data-view="river" aria-selected="false">修行长河</button>
+      <button class="tab" role="tab" data-view="timeline" aria-selected="false">主线时间线</button>
       <button class="tab" role="tab" data-view="map" aria-selected="false">世界地图</button>
       <button class="tab" role="tab" data-view="roles" aria-selected="false">角色库</button>
       <button class="tab" role="tab" data-view="graph" aria-selected="false">关系图谱</button>
@@ -583,7 +661,7 @@ main,header{position:relative;z-index:1}
       <div class="hero-text">
         <p class="kicker">修仙题材 · 凡人流样本</p>
         <h1>《凡人修仙传》拆文档案</h1>
-        <p class="lead">主人，这套档案拆的不是剧情复述，而是一套能复用的写法：资质平庸的韩立，靠谨慎、耐心与算计，从青牛镇农家子一步步走到道祖。五步拆解已经完成——角色、副本、功法宝物、势力与世界观，最后提炼成一套可直接填空套用的创作模板，随时查阅、随时开书。</p>
+        <p class="lead">主人，这套档案拆的不是剧情复述，而是一套能复用的写法：资质平庸的韩立，靠谨慎、耐心与算计，从青牛镇农家子一步步走到道祖。五步拆解已经完成——角色、副本、功法宝物、势力与世界观，最后提炼成一套可直接填空套用的创作模板；再加一条贯穿全书的主线时间线，看清起承转合如何一幕幕推进。随时查阅、随时开书。</p>
       </div>
     </div>
     <div class="stats">
@@ -597,12 +675,15 @@ main,header{position:relative;z-index:1}
   </div>
 
   <section class="block">
-    <div class="sec-head"><h2>五种看法</h2><span class="en">EXPLORE</span></div>
-    <p class="sec-sub">同一套档案，五种呈现：沿时间看成长、摊开地图看世界、以韩立为中心看关系、剥开洋葱看世界分层，最后落到一张能填空的工作台上。</p>
+    <div class="sec-head"><h2>六种看法</h2><span class="en">EXPLORE</span></div>
+    <p class="sec-sub">同一套档案，六种呈现：沿时间看成长、按起承转合看主线、摊开地图看世界、以韩立为中心看关系、剥开洋葱看世界分层，最后落到一张能填空的工作台上。</p>
     <div class="forms">
       <button class="form-card" data-goto="river"><div class="glyph">河</div>
         <h3>韩立修行长河</h3><p>七大篇章一条长河：境界如何一级级涨，关键副本在哪里拐弯，点击节点看详情。</p>
         <span class="go">沿河而上 →</span></button>
+      <button class="form-card" data-goto="timeline"><div class="glyph">线</div>
+        <h3>主线时间线 · 起承转合</h3><p>整本小说一条主线：活下去 → 求长生 → 求飞升 → 掌大道。四幕 39 个关键事件，16 个转折点朱红标出，点开看详情与关联档案。</p>
+        <span class="go">顺主线读 →</span></button>
       <button class="form-card" data-goto="map"><div class="glyph">图</div>
         <h3>分层世界地图</h3><p>人界、灵界、仙界三层摊开，传送阵与飞升路径连成线，地点可点开看关联副本与角色。</p>
         <span class="go">摊开图卷 →</span></button>
@@ -682,9 +763,14 @@ main,header{position:relative;z-index:1}
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2>五大板块</h2><span class="en">ARCHIVES</span></div>
-    <p class="sec-sub">前四个板块支持按篇章（或功能线）筛选与关键词搜索，写卡壳时直接查；第五个板块是能填空的创作工作台。</p>
+    <div class="sec-head"><h2>六大板块</h2><span class="en">ARCHIVES</span></div>
+    <p class="sec-sub">主线时间线按起承转合四幕梳理全书；角色、副本、功法宝物、势力四个板块支持按篇章（或功能线）筛选与关键词搜索，写卡壳时直接查；创作模板是能填空的工作台。</p>
     <div class="entries">
+      <button class="entry" data-goto="timeline">
+        <span class="big">主线时间线</span><span class="cnt">四幕 · 39 个事件</span>
+        <p>主线任务四次升级：活下去、求长生、求飞升、掌大道。转折点朱红标出，每个事件都能跳回副本库与角色库对照。</p>
+        <span class="arrow">→</span>
+      </button>
       <button class="entry" data-goto="roles">
         <span class="big">角色</span><span class="cnt" id="cnt-roles"></span>
         <p>功能先行的配角设计：导师、对照组、资源接口、情感锚点、势力代表，极少纯装饰。</p>
@@ -728,6 +814,41 @@ main,header{position:relative;z-index:1}
     <div class="realm-track" id="realm-track" aria-label="境界进阶"></div>
   </div>
   <div class="river" id="river"></div>
+</div>
+
+<!-- ============ 主线时间线 ============ -->
+<div class="view" id="view-timeline">
+  <div class="page-head">
+    <h2>主线时间线 · 起承转合</h2>
+    <p class="intro">按时间线梳理整本小说的主线任务、起承转合与关键事件。主线只有一条：一个资质平庸的凡人，如何在资源稀缺、寿元倒计时的世界里，一步步活到长生、飞升、掌道。四幕共 39 个关键事件，其中 16 个转折点以朱红标出；点击任意节点展开详情，并可跳转关联的副本库、角色库与功法宝物卡片。</p>
+  </div>
+
+  <section aria-label="主线任务四次升级总纲">
+    <div class="tl-outline">
+      <article class="tl-up"><span class="stage">凡人阶段 · 起</span><h3>活下去</h3><p>在江湖与修仙界的夹缝里保命。</p></article>
+      <article class="tl-up"><span class="stage">人界阶段 · 承</span><h3>求长生</h3><p>凑齐每一次突破的资源，与寿元赛跑。</p></article>
+      <article class="tl-up"><span class="stage">灵界阶段 · 转</span><h3>求飞升</h3><p>界面通道断绝，寻找并打通向上之路。</p></article>
+      <article class="tl-up"><span class="stage">仙界阶段 · 合</span><h3>掌大道</h3><p>长生之后争法则、争轮回、争道祖之位。</p></article>
+    </div>
+    <p class="tl-outline-note"><b>总纲：</b>每一次升级都不是主角野心膨胀，而是旧目标达成后被新层级的规则推着走——这是主线不散的关键。</p>
+  </section>
+
+  <div class="tl-filter" id="tl-filter" role="group" aria-label="按幕筛选主线事件"></div>
+  <div id="tl-acts"></div>
+
+  <section class="tl-rules" aria-label="起承转合结构规律">
+    <div class="rules" style="margin-top:0">
+      <h3>起承转合的结构规律</h3>
+      <p class="rsub">拆文提炼 · 主线时间线篇</p>
+      <ol>
+        <li><b>主线任务逐级升级</b>：活下去 → 求长生 → 求飞升 → 掌大道，每级都是旧目标达成后被新规则推出来的，不散不断。</li>
+        <li><b>转折点都是被迫的</b>：墨大夫夺舍、魔道入侵、极阴追杀、阴罗宗追杀、马良下界——主角从不主动浪，命运推着他换地图。</li>
+        <li><b>每段有明确收束</b>：起收于筑基，承收于偷渡，转收于飞升，合收于掌道，读者阶段性满足感强。</li>
+        <li><b>伏笔跨段回收</b>：血色试炼的南宫婉收到仙界，坠魔谷的古魔收到魔界入侵，张铁收到曲魂与情感创伤。</li>
+        <li><b>关键事件密度均匀</b>：每段都有大副本镇场（血色试炼、虚天殿、昆吾山、地渊、天庭大战），段与段之间用追杀或战争衔接，不冷场。</li>
+      </ol>
+    </div>
+  </section>
 </div>
 
 <!-- ============ 世界地图 ============ -->
@@ -965,7 +1086,7 @@ main,header{position:relative;z-index:1}
 
 <footer>
   <div class="seal" aria-hidden="true">凡</div>
-  凡人修仙传拆文 · 角色 / 副本 / 功法与宝物 / 势力与世界观 / 可复用创作模板五步档案整理<br>
+  凡人修仙传拆文 · 角色 / 副本 / 功法与宝物 / 势力与世界观 / 可复用创作模板五步档案 + 主线时间线整理<br>
   主人写卡壳时，随时回来翻一翻。
 </footer>
 </main>
@@ -1261,6 +1382,134 @@ function renderRiver(){
   });
 }
 renderRiver();
+/* ---- 主线时间线 · 起承转合 ---- */
+var TL_ACTS=[
+ {id:"qi",glyph:"起",title:"凡人入道",range:"七玄门 → 黄枫谷",task:"活下去",
+  mission:"从农家子变成修仙者，并在修仙界站稳脚跟。",
+  close:"主角有了身份、资源模式和情感锚点，但宗门庇护即将崩塌。"},
+ {id:"cheng",glyph:"承",title:"人界求生",range:"魔道入侵 → 乱星海 → 天南 → 大晋",task:"求长生",
+  mission:"在战争与追杀中活下去，凑齐结丹、结婴、化神的全部资源。",
+  close:"主角在人界已是天花板，但寿元与界面规则逼他向上，旧地图所有人物成为留白。"},
+ {id:"zhuan",glyph:"转",title:"灵界争渡",range:"天渊城 → 地渊 → 魔界入侵 → 始印之地",task:"求飞升",
+  mission:"在百族林立的灵界为人族与自己争一席之地，并找到飞升仙界之路。",
+  close:"主角已是灵界支柱，但仙界规则与轮回谜团在上方等着他。"},
+ {id:"he",glyph:"合",title:"仙界掌道",range:"烛龙道 → 灰界魔域 → 轮回殿 → 天庭",task:"掌大道",
+  mission:"重修法则，找回南宫婉，解开轮回之谜，争时间道祖之位。",
+  close:"从青牛镇农家子到时间道祖，主线首尾呼应——凡人亦可掌道。"}
+];
+/* [幕, 标题, 事件, 关键事件/转折说明, 是否转折点, 关联档案] */
+var TL_EVENTS=[
+["qi","青牛镇少年入七玄门","韩立为生计离家，入神手谷跟墨大夫学医。","命运齿轮启动，凡人世界立住。",0,[["dungeons","七玄门入门考核"],["roles","厉飞雨"]]],
+["qi","得掌天瓶，练长春功","发现小绿瓶催熟灵药，开始偷偷修炼。","金手指登场，谨慎性格养成。",0,[["dungeons","神手谷学医修仙"],["items","掌天瓶（小绿瓶）"]]],
+["qi","墨大夫夺舍战","师父图谋夺舍，韩立反杀，张铁成尸傀。","第一次生死算计，确立「谁都不能全信」的生存哲学。",1,[["dungeons","墨大夫夺舍战"],["roles","墨居仁（墨大夫）"],["roles","张铁"]]],
+["qi","嘉元城了结墨家恩怨","报恩回收，与凡人江湖切割。","记恩守诺的人设立住。",0,[["dungeons","嘉元城墨家事件"],["roles","墨彩环"]]],
+["qi","太南小会、升仙大会入黄枫谷","凭升仙令入宗门，得筑基丹名额。","从散修到宗门弟子，身份跃迁。",1,[["dungeons","太南小会"],["dungeons","升仙大会"]]],
+["qi","百药园经营","催熟灵药炼丹，资源经营模式确立。","金手指变现路径打通。",0,[["dungeons","黄枫谷日常与百药园"]]],
+["qi","血色试炼","入血色禁地采药，结识南宫婉，九死一生。","全书第一个大副本，情感线与资源线双埋。",1,[["dungeons","血色试炼（血色禁地）"],["roles","南宫婉"]]],
+["qi","筑基成功","服筑基丹闭关突破。","寿元翻倍，正式脱离凡人。",0,[["dungeons","筑基闭关"]]],
+["cheng","燕家堡夺宝、魔道入侵越国","七派与魔道六宗大战，刘靖战死。","战争碾碎宗门日常，韩立学会独行。",0,[["dungeons","燕家堡夺宝大会"],["dungeons","魔道入侵越国"],["roles","王蝉"]]],
+["cheng","灵兽山叛变，逃离天南","越国沦陷，借古传送阵传往乱星海。","被迫换地图，人界篇章重启。",1,[["dungeons","灵兽山叛变与逃亡"],["dungeons","古传送阵逃离天南"]]],
+["cheng","魁星岛立足、小寰岛结丹","乱星海重新苟，经营洞府冲击结丹。","换地图重置法第一次验证。",0,[["dungeons","魁星岛立足"],["dungeons","小寰岛闭关结丹"]]],
+["cheng","天星城妙音门、结识紫灵","卷入商盟内斗。","情感线第二锚点，商盟生态展开。",0,[["dungeons","天星城与妙音门"],["roles","紫灵（汪凝）"]]],
+["cheng","虚天殿","元婴群像算计，得虚天鼎、补天丹洗髓，乾蓝冰焰入手。","人界最经典大副本，资质短板被补天丹部分修复。",1,[["dungeons","虚天殿"],["roles","玄骨上人（萧诧）"]]],
+["cheng","极阴追杀、阴冥之地","被追杀误入绝灵之地，无法力求生。","剥夺力量的变奏，检验主角底子。",0,[["dungeons","极阴追杀与逃亡"],["dungeons","阴冥之地"],["roles","元瑶"]]],
+["cheng","星宫与逆星盟大战、结婴","浑水摸鱼凝结元婴。","人界顶层战力入场券到手。",1,[["dungeons","星宫与逆星盟大战"],["roles","凌玉灵"]]],
+["cheng","返回天南、入落云宗","衣锦还乡，与南宫婉重逢定情。","情感线回收，宗门归属确立。",0,[["dungeons","落云宗立足"],["roles","南宫婉"],["roles","慕沛灵"]]],
+["cheng","慕兰草原大战","天南与法士之战，韩立扬名。","从独行散修到势力棋盘上的重要棋子。",0,[["dungeons","天南与慕兰草原大战"],["roles","林银屏"]]],
+["cheng","坠魔谷","探上古战场，灵烛果、造化丹，古魔血焰出世。","魔界伏笔埋下，化神机缘到手。",1,[["dungeons","坠魔谷"],["roles","血焰（古魔）"]]],
+["cheng","阴罗宗追杀、远走大晋","被乾老魔一脉追杀。","再次被迫换地图。",0,[["dungeons","阴罗宗追杀"],["roles","乾老魔"]]],
+["cheng","昆吾山","封印之地群战，元刹圣祖分身，八灵尺、黑风旗。","人界终极大副本，上古秘辛回收。",1,[["dungeons","昆吾山"],["roles","叶月圣及叶家"]]],
+["cheng","小极宫、冰海、化神偷渡","借空间节点偷渡灵界。","人界篇收官，飞升通道断绝的设定被主角硬闯过去。",1,[["dungeons","小极宫与冰海"],["dungeons","化神与偷渡灵界"],["roles","冰凤"]]],
+["zhuan","天渊城立足","飞升灵界做青冥卫，重新从底层爬。","地图重置法第二次验证，身份清零。",0,[["dungeons","天渊城立足"]]],
+["zhuan","浮黎沼泽、地渊万妖谷","异族任务与妖王地盘，冥河之地机缘。","灵界生态展开，炼体与神识线补强。",0,[["dungeons","浮黎沼泽与木族"],["dungeons","地渊（万妖谷）"]]],
+["zhuan","广寒界","与各族天才争机缘。","天才群像对照，韩立靠准备差胜出。",0,[["dungeons","广寒界"]]],
+["zhuan","银月身世回收","器灵银月本体为狼族玲珑公主，敖啸老祖登场。","陪伴线长线伏笔回收。",1,[["roles","银月（玲珑）"],["roles","敖啸老祖、天奎狼王"]]],
+["zhuan","青元子传承回收","青竹蜂云剑创立者成靠山。","功法线跨界回收。",0,[["roles","青元子（姜姓老者）"],["items","青元剑诀"]]],
+["zhuan","血天大陆、真灵世家纠葛","血脉与家族政治。","战力维度升级到真灵血脉。",0,[["dungeons","血天大陆与血骨门"],["roles","陇家老祖、叶家、谷家"]]],
+["zhuan","魔界入侵灵界","宝花、六极等始祖级战争，紫灵、元瑶去向回收。","界面战争，主角从个人争资源升级到族群存亡。",1,[["dungeons","魔界入侵灵界"],["roles","宝花、六极、元魇、涅盘"],["roles","紫灵（汪凝）"]]],
+["zhuan","洗灵池、净灵莲、冲击大乘","凑齐大乘机缘。","灵界天花板突破。",0,[["dungeons","洗灵池与净灵莲"]]],
+["zhuan","始印之地、螟虫之母","灵界存亡级危机，蟹道人、明尊介入。","仙界伏笔回收与埋设。",1,[["dungeons","始印之地与螟虫之母"],["roles","明尊、蟹道人、螟虫之母"]]],
+["zhuan","马良下界之战","真仙降临，联手围杀，借机飞升。","灵界篇收官，降维打击被反杀。",1,[["dungeons","马良下界之战"],["roles","马良"]]],
+["he","飞升仙界、烛龙道重修","修为尽失重修，入烛龙道。","最后一次地图重置，长生之后从头再来。",0,[["dungeons","北寒仙域与烛龙道"]]],
+["he","真言门遗迹","得时间法则传承，真言化轮经确立。","主修法则定型，终局根基埋下。",1,[["dungeons","真言门遗迹"],["items","真言化轮经"]]],
+["he","积鳞空境、金童等伙伴","噬金虫化形金童，灵兽线回收。","陪伴线补全。",0,[["dungeons","积鳞空境"],["roles","金童（噬金仙）、貔貅、啼魂、火须子"]]],
+["he","灰界之行、梦家线","轮回殿线索推进，梦云归、梦浅浅登场。","轮回法则暗线浮出水面。",0,[["dungeons","灰界之行"],["roles","白素媛、梦云归、梦浅浅、梦婆"]]],
+["he","魔域夜阳城","与石穿空、魔光同行。","异域势力与灰界格局展开。",0,[["dungeons","魔域夜阳城"],["roles","石穿空、魔光"]]],
+["he","轮回殿与南宫婉再会","情感线终极回收，轮回殿主因果揭开。","全书情感与命运双闭环开始。",1,[["dungeons","轮回殿与南宫婉再会"],["roles","南宫婉"],["roles","轮回殿主"]]],
+["he","天庭大战、道祖之争","古或今、李元究，时间道祖之位。","终局对决，全书因果总回收。",1,[["dungeons","天庭大战与道祖之争"],["roles","古或今、李元究"]]],
+["he","掌道收官","韩立成就时间道祖，凡人之路走完。","主线任务四次升级全部达成。",0,[["dungeons","天庭大战与道祖之争"],["roles","韩立"]]]
+];
+var tlFilter="all";
+var tlOpen={2:1};
+function tlLinkLabel(key){
+  return key==="dungeons"?"副本库":key==="roles"?"角色库":"功法宝物";
+}
+function renderTimeline(){
+  var filters=[["all","全部四幕"]].concat(TL_ACTS.map(function(a){
+    return [a.id,a.glyph+" · "+a.title];
+  }));
+  $("tl-filter").innerHTML='<span class="flabel">按幕筛选</span>'+filters.map(function(f){
+    var n=f[0]==="all"?TL_EVENTS.length:TL_EVENTS.filter(function(e){return e[0]===f[0];}).length;
+    return '<button class="chip" data-tl-filter="'+f[0]+'" aria-pressed="'+(tlFilter===f[0])+'">'+
+      esc(f[1])+'<span class="n">'+n+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("tl-filter").querySelectorAll("[data-tl-filter]"),function(btn){
+    btn.addEventListener("click",function(){
+      tlFilter=btn.getAttribute("data-tl-filter"); renderTimeline();
+    });
+  });
+  var seq=0;
+  $("tl-acts").innerHTML=TL_ACTS.filter(function(a){
+    return tlFilter==="all"||tlFilter===a.id;
+  }).map(function(a){
+    var evs=TL_EVENTS.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e[0]===a.id;});
+    var turns=evs.filter(function(x){return x.e[4];}).length;
+    var nodes=evs.map(function(x){
+      seq++;
+      var e=x.e, open=!!tlOpen[x.i];
+      var byKey={};
+      e[5].forEach(function(l){ (byKey[l[0]]=byKey[l[0]]||[]).push(l[1]); });
+      var links=Object.keys(byKey).map(function(k){
+        return "<h5>关联档案 · "+tlLinkLabel(k)+'</h5><div class="link-chips">'+
+          byKey[k].map(function(name){
+            var d=k==="dungeons"?DATA.dungeons.list.filter(function(y){return y.name===name;})[0]:null;
+            return jumpChip(k,name,d&&KEY_DUNGEONS[d.no]?"key":"");
+          }).join("")+"</div>";
+      }).join("");
+      return '<div class="tl-node'+(e[4]?" turn":"")+(open?" open":"")+'">'+
+        '<div class="tl-dot" aria-hidden="true">'+seq+"</div>"+
+        '<div class="tl-card" role="button" tabindex="0" data-tl-node="'+x.i+'" aria-expanded="'+open+'">'+
+        "<h4>"+esc(e[1])+(e[4]
+          ?'<span class="tl-badge turn">转折点</span>'
+          :'<span class="tl-badge key">关键事件</span>')+"</h4>"+
+        '<p class="tl-desc">'+esc(e[2])+"</p>"+
+        '<span class="tl-more">'+(open?"收起详情 ↑":"展开详情 · 关联档案 ↓")+"</span>"+
+        '<div class="tl-detail"><div class="tl-note"><b>'+(e[4]?"转折":"关键事件")+"</b>"+esc(e[3])+"</div>"+
+        links+"</div></div></div>";
+    }).join("");
+    return '<section class="tl-act" aria-label="'+esc(a.glyph+" · "+a.title)+'">'+
+      '<div class="tl-banner"><div class="bg-glyph" aria-hidden="true">'+a.glyph+"</div>"+
+      '<p class="act-kicker">'+a.glyph+'之幕 · '+evs.length+" 个关键事件 · "+turns+" 个转折点</p>"+
+      "<h3>"+a.glyph+" · "+esc(a.title)+'<span class="tl-task">主线任务 · '+esc(a.task)+"</span></h3>"+
+      '<p class="range">'+esc(a.range)+"</p>"+
+      '<p class="mission"><b>本幕主线任务：</b>'+esc(a.mission)+"</p></div>"+
+      '<div class="tl-river">'+nodes+"</div>"+
+      '<p class="tl-close"><b>'+a.glyph+"的收束：</b>"+esc(a.close)+"</p></section>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tl-node]"),function(el){
+    function pick(ev){
+      if(ev.target.closest&&ev.target.closest("[data-jump]")) return;
+      var i=+el.getAttribute("data-tl-node");
+      if(tlOpen[i]) delete tlOpen[i]; else tlOpen[i]=1;
+      renderTimeline();
+    }
+    el.addEventListener("click",pick);
+    el.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick(ev);}
+    });
+  });
+}
+renderTimeline();
 
 /* ---- 世界地图 ---- */
 var LOCS=[
@@ -1496,7 +1745,11 @@ $("rules-index").innerHTML=[["roles","角色设计规律"],["dungeons","副本�
 ["一句话卖点公式","主角卡","世界分层表","境界与寿元表","势力生态表","副本单元模板","卷结构模板",
  "开篇前30章模板","配角功能表","功法四线与底牌分层","节奏与爽点排布","避坑改良清单","开书自检"]
  .map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"+
-'<button data-goto="template">进入工作台填空 →</button></article>';
+'<button data-goto="template">进入工作台填空 →</button></article>'+
+"<article><span class='src'>出处 · 主线时间线 · 起承转合</span><h3>起承转合结构规律</h3><ol>"+
+["主线任务逐级升级","转折点都是被迫的","每段有明确收束","伏笔跨段回收","关键事件密度均匀"]
+ .map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"+
+'<button data-goto="timeline">顺主线时间线看 →</button></article>';
 Array.prototype.forEach.call($("rules-index").querySelectorAll("[data-goto]"),function(b){
   b.addEventListener("click",function(){show(b.getAttribute("data-goto"));});
 });
@@ -1926,7 +2179,7 @@ tplRender();
 
 
 /* ---- tabs ---- */
-var VIEWS=["home","river","map","roles","graph","dungeons","items","factions","template"];
+var VIEWS=["home","river","timeline","map","roles","graph","dungeons","items","factions","template"];
 function show(view,scroll){
   if(VIEWS.indexOf(view)<0) view="home";
   VIEWS.forEach(function(v){
